@@ -1,0 +1,218 @@
+<title>Receptionist Competitor Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a competitor scan shown to a partner or investor
+   IDEA a control-room readout: one alarm colour marks the empty spot in the market
+   PICTURE price ladder of every competitor with a public price, the empty ₹499–1,499 lane lit in red
+   COLOUR white ground, steel panels, black ink, alarm red for the gap
+   TYPE Inter Tight 700 display + Inter text
+   LAYOUT title + finding + figures across the top, price ladder full width beneath; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#e4e8eb,#22272b);--line:light-dark(#c4ccd2,#3a4146);--ink:light-dark(#111416,#eef1f3);--mute:light-dark(#4d575e,#a9b3ba);--red:light-dark(#d81f14,#ff5a4c);--redbg:light-dark(#fde3e0,#3b1d1a);--bar:light-dark(#2b3237,#c9d1d7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:16em}
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
+h3{font-size:18px}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:46em;margin-top:14px}
+.lede b{color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.figs div{background:var(--bg);padding:14px 16px}
+.figs strong{display:block;font:700 clamp(28px,3vw,36px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.figs .hot strong{color:var(--red)}
+.panel{background:var(--panel);border-radius:6px;padding:clamp(16px,2.4vw,28px);margin-top:26px}
+.ladhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:16px}
+.ladhead p{font-size:14px;color:var(--mute)}
+.ladder{position:relative;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) max-content;gap:6px 12px;align-items:center;font-size:15px}
+.track{position:relative;height:22px}
+.track i{position:absolute;left:0;top:5px;height:12px;background:var(--bar);border-radius:0 3px 3px 0}
+.track i.in{background:var(--mute)}
+.lane{position:absolute;top:0;bottom:0;background:var(--redbg);border-left:2px dashed var(--red);border-right:2px dashed var(--red)}
+.ladder .val{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.ladder .nm small{display:block;font-size:13px;color:var(--mute);line-height:1.2}
+.lanelab{grid-column:2;position:relative;height:40px}
+.lanelab span{position:absolute;bottom:2px;color:var(--red);font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap}
+.axis{grid-column:2;position:relative;height:18px;font-size:13px;color:var(--mute)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:14px}
+.key b{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+th{font-size:13px;font-weight:600;color:var(--mute);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+td:first-child b{display:block}
+td:first-child small{color:var(--mute);font-size:13px}
+tr.grp td{background:var(--panel);font-weight:600;text-align:left;font-size:14px;border-bottom:0}
+.y{color:var(--ink);font-weight:700}
+.p{color:var(--mute);font-weight:600}
+.n{color:var(--mute)}
+.q{color:var(--line);font-weight:700}
+td.price{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+tr.us td{background:var(--redbg)}
+tr.us td:first-child b{color:var(--red)}
+.gaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.gap{border-top:3px solid var(--ink);padding-top:12px}
+.gap.top{border-color:var(--red)}
+.gap h3{margin-bottom:6px}
+.gap p{font-size:15px;color:var(--mute)}
+.gap p+p{margin-top:8px;color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.math{font-variant-numeric:tabular-nums}
+.math div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.math div:last-child{border:0;font-weight:700}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+ol.src{font-size:14px;color:var(--mute);columns:2;column-gap:32px;padding-left:20px;margin:12px 0 0}
+ol.src li{break-inside:avoid;margin-bottom:4px;overflow-wrap:anywhere}
+a{color:inherit}
+@media(max-width:760px){.gaps,.cols{grid-template-columns:minmax(0,1fr)}ol.src{columns:1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}.ladder{grid-template-columns:minmax(0,6.6em) minmax(0,1fr) max-content;font-size:13px}.lanelab span{font-size:13px}}
+</style>
+
+<section class="band">
+<div class="wrap">
+<h1>₹1,500/month se kam mein koi website voice receptionist nahi mila</h1>
+<p class="lede">22 competitors dekhe. Website par bolne wale receptionist <b>bahut hain, lekin sab US ke liye bane hain aur English mein hain</b>. Indian players Hindi bolte hain, lekin <b>sirf phone calls par</b>. Hindi/Hinglish + website voice + WhatsApp + sasta, ye combination kisi ke paas nahi mila.</p>
+<div class="figs">
+<div><strong>22</strong><span>competitors check kiye</span></div>
+<div><strong>9</strong><span>website par voice dete hain</span></div>
+<div><strong>1</strong><span>website voice + Hindi (Edesy)</span></div>
+<div class="hot"><strong>0</strong><span>₹1,500/month se kam mein</span></div>
+<div><strong>$2–4.6B</strong><span>market 2026, ~24–28%/saal growth</span></div>
+</div>
+
+<div class="panel">
+<div class="ladhead">
+<h2>Shuruaati price, per month</h2>
+<p>Sirf wo jinki price public mili · $1 ≈ ₹85</p>
+</div>
+<div class="ladder" id="ladder"></div>
+<div class="key"><span><b style="background:var(--bar)"></b>US company (dollar price)</span><span><b style="background:var(--mute)"></b>Indian company</span><span><b style="background:var(--redbg);border:2px dashed var(--red)"></b>Khaali jagah: ₹499–1,499</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Comparison table</h2>
+<p class="lede" style="margin-top:4px;font-size:16px">● hai · ◐ aadha (sirf text chat, ya sirf kuch cheezein) · – nahi · ? hamari search mein nahi mila (ho bhi sakta hai)</p>
+<div class="scroll" style="margin-top:14px">
+<table>
+<thead><tr><th>Company</th><th>Website par voice</th><th>Hindi / Indian bhasha</th><th>WhatsApp</th><th>Khud setup, price public</th><th>Shuruaati price</th></tr></thead>
+<tbody id="matrix"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+<div class="wrap">
+<h2>Kya missing hai (gaps)</h2>
+<p class="lede" style="margin-top:4px;font-size:16px">Pehla gap sabse bada hai. Baaki gaps isi ko aur mazboot karte hain.</p>
+<div class="gaps">
+<div class="gap top"><h3>1. Website par Hinglish mein bolne wala receptionist</h3><p>US wale (FALA, SkipCalls, RealVoice, Callgent) website voice dete hain, lekin English mein. Indian wale (FrontivaAI, AIOnCalls, VoiceOrbit) Hindi bolte hain, lekin phone par. Dono cheezein ek saath sirf Edesy ke paas mili, aur wahan bhi widget ki price "custom quote" hai.</p><p>Banao: visitor website par mic dabaye aur Hinglish mein pooche, jawaab bhi Hinglish voice mein aaye.</p></div>
+<div class="gap top"><h3>2. Chhote business ke liye sasta plan</h3><p>Sabse sasta plan jo mila wo lagbhag ₹1,840/month (SkipCalls) hai. Indian AIOnCalls ₹4,100 se shuru hota hai. Clinic, coaching, salon jaise business ₹500–1,500 dena pasand karenge.</p><p>Banao: ₹499 / ₹999 / ₹1,499 ke plan, minute limit ke saath (neeche hisaab dekhein).</p></div>
+<div class="gap"><h3>3. Website se WhatsApp tak lead</h3><p>WhatsApp follow-up sirf phone wale Indian players (FrontivaAI, CallMissed) dete hain. Website voice wale kisi player mein ye nahi mila.</p><p>Banao: baat khatam hote hi visitor aur owner dono ko WhatsApp par summary, naam aur number.</p></div>
+<div class="gap"><h3>4. 5 minute mein khud setup</h3><p>Zyaadatar Indian players "demo book karo" ya "custom quote" wale hain, matlab sales call ke bina shuru nahi kar sakte. Website URL daalkar agent banane wala self-serve tareeka sirf Callgent mein dikha, aur wo US ke liye hai.</p><p>Banao: URL daalo, website padh kar receptionist taiyaar, ek line ka code copy karo.</p></div>
+<div class="gap"><h3>5. Indian business ke ready templates</h3><p>VoiceOrbit sirf clinics par focus karta hai. Coaching, real estate, salon, restaurant ke liye taiyaar flow kahin nahi mile.</p><p>Banao: har business ke liye ready sawaal-jawaab aur booking flow.</p></div>
+<div class="gap"><h3>6. Bharosa</h3><p>Lagbhag sab daave vendors ki apni websites par hain, independent reviews bahut kam hain. Jo pehle asli customers ke results dikhayega, use bharosa milega.</p><p>Banao: pehle 10–20 local business free/sasta do, unke real numbers case study bano.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap cols">
+<div>
+<h2>Sasta plan chal payega?</h2>
+<p class="lede" style="font-size:16px">Voice ka kharcha per minute lagta hai. Isliye har plan mein minute ki limit zaroori hai.</p>
+<p class="note">Kharcha in platforms ki public rates se: Sarvam (Hindi) ₹3.15–3.50/min, Vapi $0.05/min + AI + voice, Retell $0.055/min se, ElevenLabs $0.08/min. Ye andaaze hain, asli bill model aur voice choice par depend karega.</p>
+</div>
+<div class="panel" style="margin-top:0">
+<h3 style="margin-bottom:8px">₹999 plan ka andaaza</h3>
+<div class="math">
+<div><span>Plan price</span><span>₹999</span></div>
+<div><span>Shamil minutes (maan lo)</span><span>120 min</span></div>
+<div><span>Voice + AI kharcha @ ~₹5/min</span><span>– ₹600</span></div>
+<div><span>Server, WhatsApp, payment fees (andaaza)</span><span>– ₹150</span></div>
+<div><span>Bachat per customer</span><span>~₹249 (25%)</span></div>
+</div>
+<p class="note">Agar US platform se ₹10/min pada to 120 min mein ghaata hoga. Isliye Hindi ke liye Sarvam jaisa Indian platform, aur extra minute ka alag charge rakhna hoga.</p>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h3>Kahan se liya</h3>
+<p class="note" style="margin-top:4px">Research 1 Dec 2026. Zyaadatar jaankari companies ki apni websites ya comparison blogs se hai. Prices badalti rehti hain, sign-up se pehle har vendor ka pricing page khud check karein. FALA, RealVoice, FrontivaAI aur VoxAI ki price search mein nahi mili.</p>
+<ol class="src" id="src"></ol>
+</div>
+</section>
+
+<script>
+{
+const R=85;
+const lad=[
+{n:"SkipCalls",s:"US · web voice + phone",v:Math.round(4.99*4.33*R),t:"$4.99/week"},
+{n:"Dialzara",s:"US · phone, 60 min",v:29*R,t:"$29"},
+{n:"AIOnCalls",s:"India · phone",v:4100,t:"₹4,100",in:1},
+{n:"Rosie",s:"US · phone",v:49*R,t:"$49"},
+{n:"Goodcall",s:"US · phone",v:59*R,t:"$59"},
+{n:"Smith.ai",s:"US · phone",v:95*R,t:"$95"},
+{n:"Vendo AI",s:"US · chat + web voice",v:99*R,t:"$99"}
+];
+const MAX=9000,pc=x=>(x/MAX*100).toFixed(2)+"%";
+const fmt=x=>"₹"+x.toLocaleString("en-IN");
+const L0=499,L1=1499;
+const lane=`<div class="lane" style="left:${pc(L0)};width:${pc(L1-L0)}"></div>`;
+let h=`<div></div><div class="lanelab"><span style="left:${pc(L0)}">Yahan koi nahi ↓</span></div><div></div>`;
+h+=lad.map(d=>`<div class="nm">${d.n}<small>${d.s}</small></div><div class="track">${lane}<i class="${d.in?"in":""}" style="width:${pc(d.v)}"></i></div><div class="val">${fmt(d.v)}</div>`).join("");
+h+=`<div></div><div class="axis">${[0,2000,4000,6000,8000].map(t=>`<span style="left:${pc(t)};${t===0?"transform:none":""}">${t?(t/1000)+"k":"₹0"}</span>`).join("")}</div><div></div>`;
+document.getElementById("ladder").innerHTML=h;
+
+const Y='<span class="y">●</span>',P='<span class="p">◐</span>',N='<span class="n">–</span>',Q='<span class="q">?</span>';
+const rows=[
+["g","Website par voice (seedhe competitors)"],
+["FALA","US · website ko voice",Y,Q,Q,Q,"nahi mili"],
+["SkipCalls","US · ek line code, WebRTC",Y,Q,Q,Y,"~₹1,840"],
+["RealVoice.ai","US · home services",Y,Q,Q,Q,"nahi mili"],
+["Callgent","US · site scrape karke agent",Y,Q,Q,Q,"nahi mili"],
+["IgniteOS","US · voice se booking",Y,Q,Q,Q,"nahi mili"],
+["Zanus AI","bolta avatar",Y,Q,Q,Q,"nahi mili"],
+["Vendo AI","US · chat + voice widget",Y,Q,Q,Y,"$99 (~₹8,400)"],
+["AI Receptionist Widget","WordPress plugin",P,Q,Q,P,"paid account"],
+["Edesy","India · website voice widget",Y,Y,Q,P,"custom quote"],
+["g","Phone receptionist (US)"],
+["Dialzara","web chat alag (text)",P,Q,N,Y,"$29"],
+["Rosie","per-minute",N,Q,Q,Y,"$49"],
+["Goodcall","per customer",N,Q,Q,Y,"$59–79"],
+["Smith.ai","AI + insaan backup",N,Q,Q,Y,"$95–150"],
+["g","Phone receptionist (India)"],
+["FrontivaAI","8 Indian bhashayein",N,Y,Y,Q,"nahi mili"],
+["AIOnCalls","24 ghante mein live",N,Q,Q,Y,"₹4,100"],
+["CallMissed","WhatsApp follow-up",N,Q,Y,Q,"nahi mili"],
+["VoxAI","Hindi phone + text chat",P,Y,Q,Q,"nahi mili"],
+["VoiceOrbit","clinics, Hyderabad",N,Q,Q,Q,"nahi mili"],
+["Open.cx","Exotel, Knowlarity ke saath",N,P,Q,Q,"nahi mili"],
+["Hindi AI Voice Receptionist","open-source GitHub project",N,Y,N,Y,"free (khud chalao)"],
+["us","Aapka product (plan)","Hinglish website receptionist",Y,Y,Y,Y,"₹499–1,499"]
+];
+document.getElementById("matrix").innerHTML=rows.map(r=>{
+ if(r[0]==="g")return `<tr class="grp"><td colspan="6">${r[1]}</td></tr>`;
+ const us=r[0]==="us";const c=us?r.slice(1):r;
+ return `<tr${us?' class="us"':""}><td><b>${c[0]}</b><small>${c[1]}</small></td><td>${c[2]}</td><td>${c[3]}</td><td>${c[4]}</td><td>${c[5]}</td><td class="price">${c[6]}</td></tr>`;
+}).join("");
+
+const src=[
+["FALA","https://fala.elav8.ai/"],["RealVoice","https://www.realvoice.ai/"],["SkipCalls widget","https://skipcalls.com/features/website-widget"],["SkipCalls pricing (Toolradar)","https://toolradar.com/tools/skipcalls/pricing"],["IgniteOS","https://igniteos.ai/platform/ai/voice-widget"],["Zanus AI","https://zanusai.com/fo/applications/reception-switchboard/ai-avatar.html"],["Callgent","https://callgent.io/"],["Vendo AI","https://vendo-ai.com/best-ai-chat-widgets-websites/"],["AI Receptionist Widget","https://wordpress.org/plugins/aireceptionist-so/"],["Edesy widget","https://edesy.in/ai-voice-agent/features/widget-embedding"],["Edesy pricing","https://www.edesy.in/ai-voice-agent/pricing"],["Dialzara pricing (CloudTalk)","https://www.cloudtalk.io/dialzara-pricing/"],["Goodcall vs Dialzara vs Smith.ai","https://eseospace.com/blog/goodcall-vs-dialzara-vs-smith-ai/"],["Smith.ai/Ruby/Goodcall pricing","https://dev.to/voicefleet/ai-receptionist-pricing-breakdown-smithai-vs-ruby-vs-goodcall-vs-voicefleet-2026-38jk"],["FrontivaAI","https://frontivaai.in/"],["AIOnCalls","https://www.aioncalls.com/ind/ai-virtual-receptionist-ind"],["CallMissed","https://www.callmissed.com/blog/ai-receptionist-small-business-stop-losing-leads"],["VoxAI","https://www.voxhelperai.com/"],["VoiceOrbit","https://www.voiceorbit.in/"],["Open.cx India","https://www.open.cx/voice/ai-receptionist-india"],["Hindi AI Voice Receptionist (GitHub)","https://github.com/nirmallashkari/hindi-ai-voice-receptionist"],["Sarvam pricing","https://www.sarvam.ai/products/voice-agents/pricing"],["Voice platform pricing","https://www.morphllm.com/best-ai-voice-agent-platforms"],["Bland pricing comparison","https://www.bland.ai/blog/voice-ai-platform-pricing-comparison-2026"],["Market statistics","https://schedulingkit.com/statistics/ai-receptionist-statistics"],["Market size (Globe)","https://www.globemarketresearch.com/statistic/ai-receptionist-market-statistics"]
+];
+document.getElementById("src").innerHTML=src.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join("");
+}
+</script>
